@@ -22,6 +22,7 @@ export async function ask(question) {
   body: JSON.stringify({
   model: process.env.LLM_MODEL,
   messages: [{ role: "system", content: SYSTEM },{ role: "user", content: question }],
+  reasoning_effort: "low",
   }),
   });
   if (!res.ok) throw new Error(`LLM: HTTP ${res.status}`);
@@ -41,6 +42,7 @@ export async function chat(history) {
   body: JSON.stringify({
   model: process.env.LLM_MODEL,
   messages: [{ role: "system", content: SYSTEM }, ...history],
+  reasoning_effort: "low",
   }),
   });
   if (!res.ok) throw new Error(`LLM: HTTP ${res.status}`);
@@ -61,6 +63,7 @@ export async function analyze(text) {
   model: process.env.LLM_MODEL,
   messages: [{ role: "system", content: SYSTEM_JSON },{ role: "user", content: text }],
   response_format: { type: "json_object" },
+  reasoning_effort: "low",
   }),
   });
   if (!res.ok) throw new Error(`LLM: HTTP ${res.status}`);
